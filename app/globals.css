@@ -1,26 +1,157 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-fraunces: 'Fraunces', Georgia, serif;
+  --font-dm-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --bg: #FFF6E5;
+  --surface: #FFFFFF;
+  --ink: #1B1B3A;
+  --muted: #52527A;
+  --coral: #FF5A4E;
+  --yellow: #FFC933;
+  --mint: #3DDC97;
+  --sky: #6BB6FF;
+  --lilac: #B9A3FF;
+  --border-color: #1B1B3A;
+  --shadow-color: #1B1B3A;
+}
+
+.dark {
+  --bg: #15152B;
+  --surface: #212142;
+  --ink: #F6F1E6;
+  --muted: #B8B5D0;
+  --border-color: #0B0B19;
+  --shadow-color: #0B0B19;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: #FFF6E5;
+  --color-ink: #1B1B3A;
+  --color-coral: #FF5A4E;
+  --color-yellow: #FFC933;
+  --color-mint: #3DDC97;
+  --color-sky: #6BB6FF;
+  --color-lilac: #B9A3FF;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+/* Sticker UI Utilities */
+.sticker-card {
+  border: 2.5px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--shadow-color);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sticker-card-hover:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--shadow-color);
+}
+
+.sticker-btn {
+  border: 2.5px solid var(--border-color);
+  box-shadow: 4px 4px 0 var(--shadow-color);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.sticker-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-color);
+}
+
+.sticker-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--shadow-color);
+}
+
+.sticker-pill {
+  border: 2px solid var(--border-color);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+}
+
+/* Accessible focus ring */
+*:focus-visible {
+  outline: 3px solid #FF5A4E;
+  outline-offset: 2px;
+}
+
+/* Marquee animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Article prose styling for note pages */
+.note-prose h2 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 900;
+  font-size: 1.5rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.note-prose h3 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.note-prose p {
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+
+.note-prose ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+  space-y: 0.5rem;
+}
+
+.note-prose li {
+  line-height: 1.65;
+  margin-bottom: 0.45rem;
+}
+
+.note-prose code {
+  background: rgba(255, 201, 51, 0.25);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.9em;
 }
